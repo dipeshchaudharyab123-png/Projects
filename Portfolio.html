@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dipesh Chaudhary — Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="Portfolio.css">
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <nav>
+        <div class="logo">dipesh</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" class="nav-link">about</a></li>
+            <li><a href="#cv" class="nav-link">cv</a></li>
+            <li><a href="#skills" class="nav-link">skills</a></li>
+            <li><a href="#projects" class="nav-link">projects</a></li>
+            <li><a href="#experience" class="nav-link">experience</a></li>
+            <li><a href="#contact" class="nav-link">contact</a></li>
+        </ul>
+        <div class="nav-cta">
+            <a href="https://example.com/cv/Dipesh_Chaudhary_CV.pdf" class="resume-link" download><i class="fa-solid fa-download"></i> resume.pdf</a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow"><span class="dot"></span>available for work</div>
+            <h1>Hey, I'm Dipesh<span class="cursor">&nbsp;</span></h1>
+            <h3>Frontend Developer <span class="accent-text">&</span> UI/UX Designer</h3>
+            <p>Building responsive, modern websites and interactive experiences with HTML, CSS, JavaScript, and React. Passionate about clean code and great user experiences.</p>
+            <a href="#projects" class="btn primary">explore_projects()</a>
+            <a href="#contact" class="btn secondary">get_in_touch()</a>
+
+            <div class="hero-socials">
+                <a href="https://github.com/dipeshchaudharyab123-png" target="_blank" rel="noopener" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://www.linkedin.com/in/dipesh-chaudhary-5289ab387/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://www.facebook.com/profile.php?id=100072498944687" target="_blank" rel="noopener" class="social-link" aria-label="Facebook"><i class="fab fa-facebook"></i> Facebook</a>
+                <a href="https://www.instagram.com/dipe.chaudhary/?hl=en" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://www.youtube.com/@crazynow468" target="_blank" rel="noopener" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i> YouTube</a>
+                <a href="https://www.tiktok.com/@its.me.dipesh468" target="_blank" rel="noopener" class="social-link" aria-label="TikTok"><i class="fab fa-tiktok"></i> TikTok</a>
+                <a href="tel:+9779746322284" class="social-link" aria-label="Phone"><i class="fa-solid fa-phone"></i> +977 974-632-2284</a>
+                <button class="social-link copy-email" id="copyEmailBtn" data-email="dipeshchaudharyab123@gmail.com">
+                    <span class="copy-text"><i class="fa-solid fa-envelope"></i> dipeshchaudharyab123@gmail.com</span>
+                    <span class="copy-confirm"><i class="fa-solid fa-check"></i> copied</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat">
+                <span class="stat-number" data-count="3">0</span>
+                <span class="stat-label">Years Coding</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" data-count="12">0</span>
+                <span class="stat-label">Projects Built</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" data-count="6">0</span>
+                <span class="stat-label">Tech Stacks</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" data-count="100">0</span>
+                <span class="stat-label">% Self-Taught Drive</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <span class="section-label">about</span>
+        <h2 class="section-title">Who I Am</h2>
+        <div class="about-card">
+            <p>
+                I'm a <strong>20-year-old BSC. CSIT student</strong> from Dhangadi, Nepal, passionate about web development.
+                I specialize in creating beautiful, responsive interfaces for chat apps, typing tools, and interactive web projects.
+                Currently honing my skills in modern frontend technologies while exploring full-stack development.
+            </p>
+        </div>
+    </section>
+
+    <section id="cv">
+        <span class="section-label">resume</span>
+        <h2 class="section-title">My CV</h2>
+        <div class="cv-card">
+            <img src="https://media.licdn.com/dms/image/v2/D5622AQGBdwto7-o6Gg/feedshare-shrink_1280/B56Z4KRrW.KQAM-/0/1778288866995?e=1784160000&v=beta&t=J_CXXd7Y3E8duG0_g61eLuMHIuIvW8dFKwdXXVG2gKE" alt="CV preview thumbnail" class="cv-thumb">
+            <div class="cv-info">
+                <span class="cv-filename"><i class="fa-solid fa-file-pdf"></i> Dipesh_Chaudhary_CV.pdf</span>
+                <span class="cv-meta">Updated June 2026 · 2 pages · 480 KB</span>
+            </div>
+            <div class="cv-actions">
+                <a href="E:\certification\CV.pdf" target="_blank" rel="noopener" class="btn secondary cv-watch"><i class="fa-solid fa-eye"></i> watch_cv()</a>
+                <a href="E:\certification\CV.pdf" download class="btn primary cv-download"><i class="fa-solid fa-download"></i> download_cv()</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <span class="section-label">stack</span>
+        <h2 class="section-title">Skills & Tools</h2>
+        <div class="skills-grid">
+            <div class="skill" data-level="85">
+                <h4>HTML5</h4>
+                <div class="skill-bar"><div class="skill-fill" style="--level:85%"></div></div>
+                <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill" data-level="80">
+                <h4>CSS3</h4>
+                <div class="skill-bar"><div class="skill-fill" style="--level:80%"></div></div>
+                <span class="skill-pct">80%</span>
+            </div>
+            <div class="skill" data-level="65">
+                <h4>C / C++</h4>
+                <div class="skill-bar"><div class="skill-fill" style="--level:65%"></div></div>
+                <span class="skill-pct">65%</span>
+            </div>
+            <div class="skill" data-level="75">
+                <h4>JavaScript</h4>
+                <div class="skill-bar"><div class="skill-fill" style="--level:75%"></div></div>
+                <span class="skill-pct">75%</span>
+            </div>
+            <div class="skill" data-level="70">
+                <h4>UI/UX Design</h4>
+                <div class="skill-bar"><div class="skill-fill" style="--level:70%"></div></div>
+                <span class="skill-pct">70%</span>
+            </div>
+            <div class="skill" data-level="60">
+                <h4>Python</h4>
+                <div class="skill-bar"><div class="skill-fill" style="--level:60%"></div></div>
+                <span class="skill-pct">60%</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <span class="section-label">work</span>
+        <h2 class="section-title">Featured Projects</h2>
+
+        <div class="filter-tabs" id="filterTabs">
+            <button class="filter-btn active" data-filter="all">all</button>
+            <button class="filter-btn" data-filter="clone">clones</button>
+            <button class="filter-btn" data-filter="tool">tools</button>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card" data-category="clone">
+                <h3>Instagram Clone</h3>
+                <p>A responsive Instagram clone built with modern web technologies, featuring user authentication, post creation, and real-time updates.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
+                </div>
+                <a href="Instagram.html" class="project-link">view live →</a>
+            </div>
+            <div class="project-card" data-category="clone">
+                <h3>Netflix Clone</h3>
+                <p>A fully responsive Netflix clone with a modern UI, showcasing movie listings, trailers, and user-friendly navigation.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="teclh-tag">JavaScript</span>
+                </div>
+                <a href="Netflix.html" class="project-link">view live →</a>
+            </div>
+            <div class="project-card" data-category="tool">
+                <h3>Advanced Calculator</h3>
+                <p>Feature-rich calculator app with keyboard support, themes, history, and smooth animations built with vanilla JS.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">CSS</span>
+                </div>
+                <a href="Calculator V2.html" class="project-link">view live →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <span class="section-label">timeline</span>
+        <h2 class="section-title">My Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>2024 — Web Development Journey Begins</h3>
+                <p>Mastered HTML, CSS fundamentals and started building my first responsive websites and UI components.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2025 — Project Portfolio Growth</h3>
+                <p>Developed multiple interactive projects including chat interfaces, typing applications, and advanced animations.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2026 — BSC. CSIT & Full-Stack</h3>
+                <p>Currently studying at Kailali Multiple Campus, exploring React, backend integration, and complex web applications.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <span class="section-label">faq</span>
+        <h2 class="section-title">Good to Know</h2>
+        <div class="accordion" id="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>What kind of projects are you looking for?</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <p>I'm mainly interested in frontend-heavy work — landing pages, dashboards, and interactive tools — plus any project where I can grow into full-stack territory.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Are you available for freelance or internships?</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <p>Yes, I'm currently open to internships, freelance gigs, and collaborative open-source projects alongside my BSc. CSIT studies.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>What's your usual turnaround time?</span>
+                    <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                    <p>Depends on scope, but for a typical landing page or small tool, expect a first draft within a few days of kicking off.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <span class="section-label">say_hi</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <form class="contact-form" id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="6" placeholder="Tell me about your project or just say hi!" required></textarea>
+            <button type="submit">Send Message</button>
+            <p class="form-success" id="formSuccess">Message sent — I'll get back to you soon.</p>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Dipesh Chaudhary. Built from Nepal.</p>
+        <div class="footer-socials">
+            <a href="https://github.com/dipeshchaudharyab123-png" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/dipesh-chaudhary-5289ab387/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100072498944687" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.instagram.com/dipe.chaudhary/?hl=en" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/@crazynow468" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.tiktok.com/@its.me.dipesh468" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="tel:+9779746322284" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+            <a href="mailto:dipeshchaudharyab123@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script src="Portfolio.js"></script>
+</body>
+</html>

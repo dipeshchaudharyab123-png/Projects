@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Clone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Netflix+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Netflix.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header id="header" class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <a href="#" class="logo">NETFLIX</a>
+
+        <nav class="nav-links">
+          <ul>
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#">TV Shows</a></li>
+            <li><a href="#">Movies</a></li>
+            <li><a href="#">New &amp; Popular</a></li>
+            <li><a href="#">My List</a></li>
+            <li><a href="#">Browse by Languages</a></li>
+          </ul>
+        </nav>
+
+        <!-- mobile dropdown nav -->
+        <div class="mobile-nav">
+          <select>
+            <option>Home</option>
+            <option>TV Shows</option>
+            <option>Movies</option>
+            <option>New &amp; Popular</option>
+            <option>My List</option>
+            <option>Browse by Languages</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="icon-btn search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
+        </button>
+        <input type="text" class="search-input" placeholder="Titles, people, genres" />
+
+        <a href="#" class="kids-link">Kids</a>
+
+        <button class="icon-btn bell-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        </button>
+
+        <div class="profile-menu">
+          <div class="profile-toggle">
+            <img src="https://occ-0-1234-999.1.nflxso.net/dnm/api/v6/K6hjPJd6cR6FpVELC5Pd6ovHRSk/AAAABZ_placeholder_avatar.png"
+                 onerror="this.src='https://via.placeholder.com/32x32/e50914/ffffff?text=N'"
+                 alt="Profile" class="profile-icon" />
+            <svg class="caret" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+
+          <div class="dropdown">
+            <ul>
+              <li>
+                <img src="https://via.placeholder.com/32x32/0071eb/ffffff?text=U1" alt="" />
+                <span>User 1</span>
+              </li>
+              <li>
+                <img src="https://via.placeholder.com/32x32/f5a623/ffffff?text=U2" alt="" />
+                <span>User 2</span>
+              </li>
+              <li>
+                <img src="https://via.placeholder.com/32x32/8b8b8b/ffffff?text=K" alt="" />
+                <span>Kids</span>
+              </li>
+              <li class="divider"><a href="#">Manage Profiles</a></li>
+              <li><a href="#">Account</a></li>
+              <li><a href="#">Help Centre</a></li>
+              <li class="divider"><a href="#">Sign out of Netflix</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO / BILLBOARD ===================== -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://image.tmdb.org/t/p/original/9lFKBtaVIhP7E2Pdlerp5r2xUx3.jpg" alt="Featured title backdrop" />
+      <div class="hero-vignette-bottom"></div>
+      <div class="hero-vignette-left"></div>
+    </div>
+
+    <div class="hero-content">
+      <img class="hero-title-logo" src="https://via.placeholder.com/500x180/00000000/ffffff?text=FEATURED+TITLE" alt="Title logo" />
+      <p class="hero-tags">Gripping &bull; Action &bull; Thriller &bull; 2024</p>
+      <p class="hero-description">
+        A group of unlikely heroes must come together to stop a global threat,
+        risking everything they hold dear in a race against time.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-play">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Play
+        </button>
+        <button class="btn btn-info">
+          <svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          More Info
+        </button>
+      </div>
+    </div>
+
+    <div class="age-rating">
+      <span>16+</span>
+    </div>
+  </section>
+
+  <!-- ===================== CONTENT ROWS ===================== -->
+  <main class="content-rows">
+
+    <!-- Row template repeated for each category -->
+    <section class="row" data-row="trending">
+      <h2 class="row-title">Trending Now</h2>
+      <div class="row-wrapper">
+        <button class="row-arrow row-arrow-left" aria-label="Scroll left">&#10094;</button>
+
+        <div class="row-slider">
+          <!-- 15 poster cards -->
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/8Vt6mWEReuy4Of61Lnj5Xj9t46P.jpg" alt="Title 1" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/qJ2tW6WMUDux911r6m7haRef0WH.jpg" alt="Title 2" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/1E5baAaEse26fej7uHcjOgEE2t2.jpg" alt="Title 3" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/74xTEgt7R36Fpooo50r9T25onhq.jpg" alt="Title 4" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/kqjL17yufvn9OVLyXYpvtyrFfak.jpg" alt="Title 5" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Title 6" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg" alt="Title 7" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/xJHokMbljvjADYdit5fK5VQsXEG.jpg" alt="Title 8" /></div>
+        </div>
+
+        <button class="row-arrow row-arrow-right" aria-label="Scroll right">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="row" data-row="popular">
+      <h2 class="row-title">Popular on Netflix</h2>
+      <div class="row-wrapper">
+        <button class="row-arrow row-arrow-left" aria-label="Scroll left">&#10094;</button>
+        <div class="row-slider">
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/1XSYpMv1IPvXkGRk1CmGGCitQVY.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/kb4s0ML0iVZlG6wAKbbs9NAm6X.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/A0dViOn87rSJdcVgYIVMi2Zaczo.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/dCgm7efXDmiABSdWDHBaJsXjBst.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/rktDFPbfHfUbArZ6OOOKsXcv0Bm.jpg" alt="Title" /></div>
+        </div>
+        <button class="row-arrow row-arrow-right" aria-label="Scroll right">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="row" data-row="top-rated">
+      <h2 class="row-title">Top Rated</h2>
+      <div class="row-wrapper">
+        <button class="row-arrow row-arrow-left" aria-label="Scroll left">&#10094;</button>
+        <div class="row-slider">
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/9O7gLzmreU0nGkIB6K3BsJbzvNv.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/2CAL2433ZeIihfX1Hb2139CX0pW.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/xBHvZcjRiWyobQ9kxBhO6B2dtRI.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/1E5baAaEse26fej7uHcjOgEE2t2.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/74xTEgt7R36Fpooo50r9T25onhq.jpg" alt="Title" /></div>
+        </div>
+        <button class="row-arrow row-arrow-right" aria-label="Scroll right">&#10095;</button>
+      </div>
+    </section>
+
+    <section class="row" data-row="mylist">
+      <h2 class="row-title">My List</h2>
+      <div class="row-wrapper">
+        <button class="row-arrow row-arrow-left" aria-label="Scroll left">&#10094;</button>
+        <div class="row-slider">
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/kqjL17yufvn9OVLyXYpvtyrFfak.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/9Gtg2DzBhmYamXBS1hKAhiwbBKS.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/xJHokMbljvjADYdit5fK5VQsXEG.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/1XSYpMv1IPvXkGRk1CmGGCitQVY.jpg" alt="Title" /></div>
+          <div class="card"><img src="https://image.tmdb.org/t/p/w300/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg" alt="Title" /></div>
+        </div>
+        <button class="row-arrow row-arrow-right" aria-label="Scroll right">&#10095;</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-question">Questions? Call 000-800-919-1694</p>
+
+      <div class="footer-columns">
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Investor Relations</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Speed Test</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">Help Centre</a></li>
+          <li><a href="#">Jobs</a></li>
+          <li><a href="#">Cookie Preferences</a></li>
+          <li><a href="#">Legal Notices</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">Account</a></li>
+          <li><a href="#">Ways to Watch</a></li>
+          <li><a href="#">Corporate Information</a></li>
+          <li><a href="#">Only on Netflix</a></li>
+        </ul>
+        <ul>
+          <li><a href="#">Media Centre</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <button class="footer-lang-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.07 16zm2.95-8H5.07a7.987 7.987 0 0 1 4.33-3.56C8.8 5.55 8.34 6.75 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+        <select>
+          <option>English</option>
+          <option>Hindi</option>
+          <option>Nepali</option>
+        </select>
+      </button>
+
+      <p class="footer-netflix">Netflix Clone &mdash; Practice Project</p>
+    </div>
+  </footer>
+
+  <!-- CSS and JS to be added later -->
+  <!-- <link rel="stylesheet" href="style.css"> -->
+  <script src="Netflix.js"></script>
+</body>
+</html>

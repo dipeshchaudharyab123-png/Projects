@@ -1,0 +1,134 @@
+body {
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: lightgray;
+  font-family: sans-serif;
+}
+
+#background {
+  height: 95%;
+  width: 95%;
+  background: white;
+  border-radius: 15px;
+}
+
+#profileInfo {
+  width: 80%;
+  margin: 1em auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+#left {
+  width: 90%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+#left img {
+  width: 30%;
+  border-radius: 50%;
+}
+
+#right {
+  width: 100%;
+}
+
+#userTop {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.button {
+  padding: 0.5em 1.5em;
+  margin: 0 0.5em;
+  height: 20px;
+  background: #efefef;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #dfdfdf;
+}
+
+#follow {
+  background: #4193ef;
+  color: white;
+}
+
+#follow:hover {
+  background: #4d9df7;
+}
+
+.button img {
+  height: 20px;
+  width: 20px;
+}
+
+#more {
+  height: 25px;
+  width: 25px;
+  margin-left: 10px;
+}
+
+#infoMid {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+#bioBot {
+  margin-left: 0.5em;
+}
+
+hr {
+  height: 1px;
+  background: lightgrey;
+  border: none;
+  width: 80%;
+}
+
+#bar {
+  display: flex;
+  width: 75%;
+  margin: auto;
+  justify-content: space-around;
+}
+
+.option img {
+  height: 20px;
+  width: 20px;
+  margin-right: 5px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  color: grey;
+  cursor: pointer;
+}
+
+.option:hover {
+  color: #aaaaaa;
+}
+
+#active {
+  color: black;
+}
+
+#feed {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.post {
+  width: 30%;
+  margin: 0.3em;
+}

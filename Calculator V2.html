@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scientific Calculator V2</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="Calculator V2.css" />
+  </head>
+  <body>
+    <div class="calc-wrapper">
+      <!-- Calculator Header -->
+      <div class="calc-header">
+        <div class="calc-brand">
+          <span class="brand-name"
+            >SCI<span class="brand-accent">FX</span></span
+          >
+          <span class="brand-model">V2</span>
+        </div>
+        <button class="reset-btn" id="resetBtn" title="Reset Calculator">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>RESET</span>
+        </button>
+      </div>
+
+      <!-- Display Panel -->
+      <div class="display-panel">
+        <!-- History Scroll Area -->
+        <div class="history-area" id="historyArea">
+          <div class="history-label">
+            <i class="fa-solid fa-clock-rotate-left"></i> History
+          </div>
+          <div class="history-list" id="historyList">
+            <!-- History entries injected by JS -->
+            <div class="history-empty" id="historyEmpty">No history yet</div>
+          </div>
+        </div>
+
+        <!-- Main Expression Display (scrollable, multi-line) -->
+        <div class="expression-area">
+          <div class="expression-scroll" id="expressionScroll">
+            <div class="expression-line" id="expressionLine">
+              <!-- Fraction template (hidden, cloned by JS) -->
+              <span
+                class="frac-template"
+                id="fracTemplate"
+                style="display: none"
+              >
+                <span class="frac">
+                  <span class="frac-num" contenteditable="false">■</span>
+                  <span class="frac-bar"></span>
+                  <span class="frac-den" contenteditable="false">■</span>
+                </span>
+              </span>
+              <span class="cursor-placeholder" id="displayText">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result Line -->
+        <div class="result-area">
+          <div class="result-prefix">=</div>
+          <div class="result-value" id="resultValue">0</div>
+        </div>
+
+        <!-- Display Mode Indicators / Function Bar -->
+        <div class="display-indicators">
+          <button
+            class="indicator indicator-btn active"
+            id="degBtn"
+            data-mode="deg"
+            title="Degrees"
+          >
+            DEG
+          </button>
+          <button
+            class="indicator indicator-btn"
+            id="radBtn"
+            data-mode="rad"
+            title="Radians"
+          >
+            RAD
+          </button>
+          <button
+            class="indicator indicator-btn bracket-btn"
+            id="openParenBtn"
+            data-action="openParen"
+            title="Open bracket"
+          >
+            (
+          </button>
+          <button
+            class="indicator indicator-btn bracket-btn"
+            id="closeParenBtn"
+            data-action="closeParen"
+            title="Close bracket"
+          >
+            )
+          </button>
+          <button
+            class="indicator indicator-btn pi-btn"
+            id="piBtn"
+            data-action="pi"
+            title="Pi"
+          >
+            &pi;
+          </button>
+        </div>
+      </div>
+
+      <!-- Keypad -->
+      <div class="keypad">
+        <!-- ── ROW 1 ── Trig + Format Toggle + Shift -->
+        <div class="keypad-row row-1">
+          <button class="key key-trig" data-action="sin" id="btnSin">
+            <span class="key-normal">sin</span>
+            <span class="key-shift">sin⁻¹</span>
+          </button>
+
+          <button class="key key-trig" data-action="cos" id="btnCos">
+            <span class="key-normal">cos</span>
+            <span class="key-shift">cos⁻¹</span>
+          </button>
+
+          <button class="key key-trig" data-action="tan" id="btnTan">
+            <span class="key-normal">tan</span>
+            <span class="key-shift">tan⁻¹</span>
+          </button>
+
+          <!-- Answer format toggle: fraction <-> decimal -->
+          <button
+            class="key key-format"
+            data-action="formatToggle"
+            id="btnFormatToggle"
+            title="Toggle answer format: fraction / decimal"
+          >
+            <span class="format-icon">
+              <span class="fmt-frac">
+                <span class="fmt-num">a</span>
+                <span class="fmt-bar"></span>
+                <span class="fmt-den">b</span>
+              </span>
+              <span class="fmt-arrow"
+                ><i class="fa-solid fa-right-left"></i
+              ></span>
+              <span class="fmt-dec">.5</span>
+            </span>
+          </button>
+
+          <!-- Shift Toggle -->
+          <button class="key key-shift-btn" data-action="shift" id="shiftBtn">
+            <i class="fa-solid fa-up-long"></i>
+            <span>SHIFT</span>
+          </button>
+        </div>
+
+        <!-- ── ROW 2 ── 7 8 9 AC C -->
+        <div class="keypad-row row-2">
+          <button class="key key-num" data-action="digit" data-value="7">
+            7
+          </button>
+          <button class="key key-num" data-action="digit" data-value="8">
+            8
+          </button>
+          <button class="key key-num" data-action="digit" data-value="9">
+            9
+          </button>
+
+          <!-- All Clear -->
+          <button class="key key-clear" data-action="allClear" id="btnAC">
+            <span>AC</span>
+            <span class="key-sub">ALL CLR</span>
+          </button>
+
+          <!-- Undo / Backspace one character -->
+          <button class="key key-undo" data-action="backspace" id="btnC">
+            <i class="fa-solid fa-delete-left"></i>
+            <span class="key-sub">DEL</span>
+          </button>
+        </div>
+
+        <!-- ── ROW 3 ── 4 5 6 × ÷ -->
+        <div class="keypad-row row-3">
+          <button class="key key-num" data-action="digit" data-value="4">
+            4
+          </button>
+          <button class="key key-num" data-action="digit" data-value="5">
+            5
+          </button>
+          <button class="key key-num" data-action="digit" data-value="6">
+            6
+          </button>
+
+          <button class="key key-op" data-action="operator" data-value="×">
+            <span class="key-normal">×</span>
+          </button>
+
+          <button class="key key-op" data-action="operator" data-value="÷">
+            <span class="key-normal">÷</span>
+          </button>
+        </div>
+
+        <!-- ── ROW 4 ── 1 2 3 + − -->
+        <div class="keypad-row row-4">
+          <button class="key key-num" data-action="digit" data-value="1">
+            1
+          </button>
+          <button class="key key-num" data-action="digit" data-value="2">
+            2
+          </button>
+          <button class="key key-num" data-action="digit" data-value="3">
+            3
+          </button>
+
+          <button class="key key-op" data-action="operator" data-value="+">
+            <span class="key-normal">+</span>
+          </button>
+
+          <button class="key key-op" data-action="operator" data-value="−">
+            <span class="key-normal">−</span>
+          </button>
+        </div>
+
+        <!-- ── ROW 5 ── 0  .  √  xⁿ  = -->
+        <div class="keypad-row row-5">
+          <button
+            class="key key-num key-zero"
+            data-action="digit"
+            data-value="0"
+          >
+            0
+          </button>
+
+          <button class="key key-num key-dot" data-action="dot" data-value=".">
+            <span class="key-normal">.</span>
+          </button>
+
+          <!-- Square root / nth root (shift) -->
+          <button class="key key-fn" data-action="sqrt" id="btnSqrt">
+            <span class="key-normal">
+              <span class="radical">√</span>
+              <span class="radical-x">x</span>
+            </span>
+            <span class="key-shift">
+              <span class="radical">ⁿ</span>
+              <span class="radical-x">√x</span>
+            </span>
+          </button>
+
+          <!-- Power / Exponent — user types base then this, then types exponent -->
+          <button class="key key-fn" data-action="power" id="btnPower">
+            <span class="key-normal"> x<sup>n</sup> </span>
+          </button>
+
+          <!-- Equals -->
+          <button class="key key-equals" data-action="equals" id="btnEquals">
+            <span>=</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Calculator Footer -->
+      <div class="calc-footer">
+        <span>Powered By - Dipesh Chaudhary</span>
+      </div>
+    </div>
+
+    <script src="Calculator V2.js"></script>
+  </body>
+</html>
